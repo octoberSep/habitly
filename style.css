@@ -27,5 +27,17 @@ section>div{
 section:last-of-type>div{
   border:1px solid #add;
 }
+
+.habit-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.habit-grid>div{
+  background-color:white;
+  padding:20px;
+  border-radius:12px;
+  border:1px solid #ddd;
+}
   
   
