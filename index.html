@@ -1,56 +1,83 @@
 <!DOCTYPE html>
-<html>
-  <head>
-      <title>Habitly</title>
-    <meta name="viewport"
-      content="width=device-width,initial-scale=1.0">
-      <link rel="stylesheet"
-        href="style.css"
-  </head>
-  <body>
-    <header>
-       <h1>Habitly</h1>
-      <p>Build better habits every day</p>
-    </header>
-    <section>
-      <h2>Your Progress</h2>
-      <div>
-        <h3>Completed</h3>
-        <p>2</p>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habitly – Daily habit tracker</title>
+  <meta name="description" content="Habitly: a simple daily habit tracker.">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">✅</span>
+        <h1 class="brand-name">Habitly</h1>
       </div>
-      <div>
-        <h3>Current Streak</h3>
-        <p>3 days</p>
-      </div>
+      <p class="today">Wednesday, 2 December</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="stats" aria-label="Summary">
+      <article class="card stat">
+        <p class="stat-label">Done today</p>
+        <p class="stat-value">3/5</p>
+      </article>
+      <article class="card stat">
+        <p class="stat-label">Best streak</p>
+        <p class="stat-value">12 days</p>
+      </article>
+      <article class="card stat">
+        <p class="stat-label">This week</p>
+        <p class="stat-value">78%</p>
+      </article>
     </section>
-    <section>
-      <h2>My Habits</h2>
+
+    <section aria-labelledby="habits-title">
+      <h2 id="habits-title" class="section-title">Today's habits</h2>
+       
       <div class="habit-grid">
-      <div>
-        <h3>Exercise</h3>
-        <p>Exercise for 20 minutes</p>
-        <p>Daily goal</p>
-      </div>
-      <div>
-        <h3>Reading</h3>
-        <p>Read for 20 minutes</p>
-        <p>Daily goal</p>
-      </div>
-      <div>
-        <h3>Drinking Water</h3>
-        <p>Drink 8 glasses of water</p>
-        <p>Daily goal</p>
-      </div>
-      <div>
-        <h3>Coding</h3>
-        <p>Practice coding for 30 minutes</p>
-        <p>Daily goal</p>
-      </div>
-      <div>
-        <h3>Meditation</h3>
-        <p>Meditate for 10 minutes</p>
-        <p>Daily goal</p>
-      </div>
+      <article class="card habit">
+    <span class="habit-emoji" aria-hidden="true">🏋️</span>
+    <h3 class="habit-name">Exercise</h3>
+    <p class="streak">🔥 7 days</p>
+    <button class="btn" type="button">Complete</button>
+  </article>
+
+  <article class="card habit">
+    <span class="habit-emoji" aria-hidden="true">🏃</span>
+    <h3 class="habit-name">Running</h3>
+    <p class="streak">🔥 4 days</p>
+    <button class="btn" type="button">Complete</button>
+  </article>
+
+  <article class="card habit">
+    <span class="habit-emoji" aria-hidden="true">💻</span>
+    <h3 class="habit-name">Coding</h3>
+    <p class="streak">🔥 12 days</p>
+    <button class="btn" type="button">Complete</button>
+  </article>
+
+  <article class="card habit">
+    <span class="habit-emoji" aria-hidden="true">💧</span>
+    <h3 class="habit-name">Drinking water</h3>
+    <p class="streak">🔥 9 days</p>
+    <button class="btn" type="button">Complete</button>
+  </article>
+
+  <article class="card habit">
+    <span class="habit-emoji" aria-hidden="true">🚴</span>
+    <h3 class="habit-name">Cycling</h3>
+    <p class="streak">🔥 3 days</p>
+    <button class="btn" type="button">Complete</button>
+  </article>
+</div>
     </section>
-  </body>
+     </main>
+     <footer class="site-footer">
+    <p>Built with the CodGen Frontend Internship | <a href="https://codgen.in">codgen.in</a></p>
+  </footer>
+</body>
 </html>
