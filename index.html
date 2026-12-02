@@ -3,81 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Habitly – Daily habit tracker</title>
-  <meta name="description" content="Habitly: a simple daily habit tracker.">
-   <link rel="stylesheet" href="style.css">
+  <title>Habitly</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
- <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-         <span class="brand-logo" aria-hidden="true">🌱</span>
-        <h1 class="brand-name">Habitly</h1>
-      </div>
-      <p class="today">Wednesday, 2 December</p>
-    </div>
+
+  <header>
+    <h1>🌱 Habitly</h1>
+    <p>Wednesday, 2 December</p>
   </header>
 
-  <main class="container">
-
-    <section class="stats" aria-label="Summary">
-      <article class="card stat">
-        <p class="stat-label">Done today</p>
-        <p class="stat-value">3/5</p>
-      </article>
-      <article class="card stat">
-        <p class="stat-label">Best streak</p>
-        <p class="stat-value">12 days</p>
-      </article>
-      <article class="card stat">
-        <p class="stat-label">This week</p>
-        <p class="stat-value">78%</p>
-      </article>
+  <main>
+    <section class="stats">
+      <div class="card">
+        <p>Done today</p>
+        <h2>3/5</h2>
+      </div>
+      <div class="card">
+        <p>Best streak</p>
+        <h2>12 days</h2>
+      </div>
+      <div class="card">
+        <p>This week</p>
+        <h2>78%</h2>
+      </div>
     </section>
 
-    <section aria-labelledby="habits-title">
-      <h2 id="habits-title" class="section-title">Today's habits</h2>
-       
-      <div class="habit-grid">
-      <article class="card habit">
-    <span class="habit-emoji" aria-hidden="true">🏋️</span>
-    <h3 class="habit-name">Exercise</h3>
-    <p class="streak">🔥 7 days</p>
-    <button class="btn" type="button">Complete</button>
-  </article>
-
-  <article class="card habit">
-    <span class="habit-emoji" aria-hidden="true">🏃</span>
-    <h3 class="habit-name">Running</h3>
-    <p class="streak">🔥 4 days</p>
-    <button class="btn" type="button">Complete</button>
-  </article>
-
-  <article class="card habit">
-    <span class="habit-emoji" aria-hidden="true">💻</span>
-    <h3 class="habit-name">Coding</h3>
-    <p class="streak">🔥 12 days</p>
-    <button class="btn" type="button">Complete</button>
-  </article>
-
-  <article class="card habit">
-    <span class="habit-emoji" aria-hidden="true">💧</span>
-    <h3 class="habit-name">Drinking water</h3>
-    <p class="streak">🔥 9 days</p>
-    <button class="btn" type="button">Complete</button>
-  </article>
-
-  <article class="card habit">
-    <span class="habit-emoji" aria-hidden="true">🚴</span>
-    <h3 class="habit-name">Cycling</h3>
-    <p class="streak">🔥 3 days</p>
-    <button class="btn" type="button">Complete</button>
-  </article>
-</div>
+    <section class="habits">
+      <div class="card">
+        <span class="emoji">🏋️</span>
+        <h3>Exercise</h3>
+        <p class="streak">7 days</p>
+        <button>Complete</button>
+      </div>
+      <div class="card">
+        <span class="emoji">🏃</span>
+        <h3>Running</h3>
+        <p class="streak">4 days</p>
+        <button>Complete</button>
+      </div>
+      <div class="card">
+        <span class="emoji">💻</span>
+        <h3>Coding</h3>
+        <p class="streak">12 days</p>
+        <button>Complete</button>
+      </div>
+      <div class="card">
+        <span class="emoji">💧</span>
+        <h3>Drinking water</h3>
+        <p class="streak">9 days</p>
+        <button>Complete</button>
+      </div>
+      <div class="card">
+        <span class="emoji">🚴</span>
+        <h3>Cycling</h3>
+        <p class="streak">3 days</p>
+        <button>Complete</button>
+      </div>
     </section>
-     </main>
-     <footer class="site-footer">
-    <p>Built with the CodGen Frontend Internship | <a href="https://codgen.in">codgen.in</a></p>
+  </main>
+
+  <footer>
+    <p>Built with the CodGen Frontend Internship | codgen.in</p>
   </footer>
+
 </body>
 </html>
