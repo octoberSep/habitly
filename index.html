@@ -10,14 +10,14 @@
 
   <header>
     <h1>🌱 Habitly</h1>
-    <p>Wednesday, 2 December</p>
+    <p id="current-date"></p>
   </header>
 
   <main>
     <section class="stats">
       <div class="card">
         <p>Done today</p>
-        <h2>3/5</h2>
+        <h2 id="done-count">0/5</h2>
       </div>
       <div class="card">
         <p>Best streak</p>
@@ -28,44 +28,32 @@
         <h2>78%</h2>
       </div>
     </section>
-
-    <section class="habits">
-      <div class="card">
-        <span class="emoji">🏋️</span>
-        <h3>Exercise</h3>
-        <p class="streak">7 days</p>
-        <button>Complete</button>
-      </div>
-      <div class="card">
-        <span class="emoji">🏃</span>
-        <h3>Running</h3>
-        <p class="streak">4 days</p>
-        <button>Complete</button>
-      </div>
-      <div class="card">
-        <span class="emoji">💻</span>
-        <h3>Coding</h3>
-        <p class="streak">12 days</p>
-        <button>Complete</button>
-      </div>
-      <div class="card">
-        <span class="emoji">💧</span>
-        <h3>Drinking water</h3>
-        <p class="streak">9 days</p>
-        <button>Complete</button>
-      </div>
-      <div class="card">
-        <span class="emoji">🚴</span>
-        <h3>Cycling</h3>
-        <p class="streak">3 days</p>
-        <button>Complete</button>
-      </div>
+    <section class="card quote-card">
+    <h2>✨ Daily Motivation</h2>
+    <p id="quote-text">Loading your daily quote...</p>
+   <p id="quote-author"></p>
+   </section>
+  <div class="add-habit">
+  <input type="text" id="habit-input" placeholder="Enter a new habit">
+   <div class="emoji-picker">
+   <button type="button" class="emoji-option selected">🌱</button>
+   <button type="button" class="emoji-option">🏋️</button>
+   <button type="button" class="emoji-option">🏃</button>
+  <button type="button" class="emoji-option">💻</button>
+  <button type="button" class="emoji-option">💧</button>
+  <button type="button" class="emoji-option">🚴</button>
+  <button type="button" class="emoji-option">📚</button>
+  <button type="button" class="emoji-option">🧘</button>
+  </div>
+  <button type="button" id="add-habit-btn">Add Habit</button>
+</div>
+<section class="habits" id="habits-container">
     </section>
-  </main>
-
-  <footer>
+      </main>
+<footer>
     <p>Built with the CodGen Frontend Internship | codgen.in</p>
   </footer>
-
+  
+  <script src="script.js"></script>
 </body>
 </html>

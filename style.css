@@ -123,3 +123,99 @@ footer {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+/* Add Habit section */
+.add-habit {
+display: flex;
+gap: 10px;
+margin-bottom: 24px;
+flex-wrap: wrap;
+}
+
+.add-habit input {
+flex: 1;
+min-width: 180px;
+padding: 12px;
+border: 1px solid #ddd;
+border-radius: 8px;
+font-family: inherit;
+}
+
+/* Delete button */
+.delete-btn {
+background: #e76f6f;
+}
+
+.delete-btn:hover {
+background: #cc5555;
+}
+
+/* Daily motivation */
+.quote-card {
+margin-bottom: 24px;
+line-height: 1.6;
+}
+
+.quote-card h2 {
+color: var(--teal);
+margin-bottom: 12px;
+}
+
+#quote-author {
+margin-top: 10px;
+font-weight: 600;
+}
+add-habit {
+display: flex;
+gap: 10px;
+align-items: center;
+margin-bottom: 24px;
+}
+
+.add-habit input {
+flex: 1;
+padding: 12px;
+border: 1px solid #ccc;
+border-radius: 8px;
+}
+
+.add-habit button {
+width: auto;
+margin-top: 0;
+padding: 12px 24px;
+white-space: nowrap;
+}
+/* Emoji picker */
+.emoji-picker {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin: 10px 0;
+}
+
+.emoji-option {
+background: #f1f1f1;
+border: 2px solid transparent;
+border-radius: 8px;
+padding: 8px;
+cursor: pointer;
+font-size: 20px;
+}
+
+.emoji-option.selected {
+border-color: #6c63ff;
+background: #e9e7ff;
+}
+
+/* Habit messages */
+#habit-message {
+width: 100%;
+color: #d9534f;
+font-size: 14px;
+}
+
+/* Empty state */
+.empty-message {
+text-align: center;
+padding: 25px;
+color: #777;
+}
