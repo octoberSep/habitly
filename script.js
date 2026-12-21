@@ -164,6 +164,36 @@ completedDates: Array.isArray(habit.completedDates)
 : (habit.completed ? [today] : [])
 };
 });
+
+
+// WEEK 3: DATE HELPER
+function getDateString(daysAgo = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() - daysAgo);
+
+    return d.toLocaleDateString("en-CA");
+}
+
+// WEEK 3: CALCULATE HABIT STREAK
+function calculateStreak(completedDates) {
+
+    if (!Array.isArray(completedDates) || completedDates.length === 0) {
+        return 0;
+    }
+
+    // If completed today, start from today.
+    // Otherwise, start from yesterday.
+    let daysAgo = completedDates.includes(getDateString(0)) ? 0 : 1;
+
+    let streak = 0;
+
+    while (completedDates.includes(getDateString(daysAgo))) {
+        streak++;
+        daysAgo++;
+    }
+
+    return streak;
+}
 // 4. Save habits to localStorage
 function saveHabits() {
 try {
