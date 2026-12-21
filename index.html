@@ -15,20 +15,28 @@
 
   <main>
     <section class="stats">
-      <div class="card">
+    <div class="card">
         <p>Done today</p>
         <h2 id="done-count">0/5</h2>
-      </div>
-      <div class="card">
+    </div>
+
+    <div class="card">
         <p>Best streak</p>
-        <h2>12 days</h2>
-      </div>
-      <div class="card">
+        <h2 id="best-streak">0 days</h2>
+    </div>
+
+    <div class="card">
         <p>This week</p>
-        <h2>78%</h2>
-      </div>
-    </section>
-    <section class="card quote-card">
+        <h2 id="weekly-rate">0%</h2>
+    </div>
+</section>
+
+<!-- WEEK 3: WEEKLY PROGRESS CHART -->
+<section class="card weekly-chart">
+    <h2>📊 Weekly Progress</h2>
+    <div id="weekly-chart-container"></div>
+</section>
+<section class="card quote-card">
     <h2>✨ Daily Motivation</h2>
     <p id="quote-text">Loading your daily quote...</p>
    <p id="quote-author"></p>
@@ -47,8 +55,17 @@
   </div>
   <button type="button" id="add-habit-btn">Add Habit</button>
 </div>
+<!-- Week 3: Habit Filters -->
+<div class="habit-filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+
+    <button class="filter-btn" data-filter="done">Done today</button>
+
+    <button class="filter-btn" data-filter="pending">Pending</button>
+</div>
+
 <section class="habits" id="habits-container">
-    </section>
+ </section>
       </main>
 <footer>
     <p>Built with the CodGen Frontend Internship | codgen.in</p>

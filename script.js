@@ -51,11 +51,33 @@ const habitsContainer = document.getElementById("habits-container");
 const habitInput = document.getElementById("habit-input");
 const addHabitBtn = document.getElementById("add-habit-btn");
 const doneCount = document.getElementById("done-count");
+// WEEK 3: Statistics and chart elements
+const bestStreakElement = document.getElementById("best-streak");
+const weeklyRateElement = document.getElementById("weekly-rate");
+const weeklyChartContainer = document.getElementById("weekly-chart-container");
+// WEEK 3: Selected filter
+let currentFilter = "all";
+
 // 7. Display all habits
 function displayHabits(habitsToDisplay) {
 habitsContainer.innerHTML = "";
+const today = getDateString(0);
 
-if (habitsToDisplay.length === 0) {
+let filteredHabits = habitsToDisplay;
+
+if (currentFilter === "done") {
+    filteredHabits = habitsToDisplay.filter(function(habit) {
+        return habit.completedDates.includes(today);
+    });
+}
+
+if (currentFilter === "pending") {
+    filteredHabits = habitsToDisplay.filter(function(habit) {
+        return !habit.completedDates.includes(today);
+    });
+}
+
+if (filteredHabits.length === 0) {
 habitsContainer.innerHTML = `
 <p class="empty-message">
 🌱 No habits yet! Add your first habit to get started.
@@ -65,23 +87,26 @@ updateDoneCount();
 return;
 }
 
-const today = new Date().toLocaleDateString("en-CA");
-
-habitsToDisplay.forEach(function(habit) {
+filteredHabits.forEach(function(habit) {
 const isCompleted = habit.completedDates.includes(today);
+const streak = calculateStreak(habit.completedDates);
 
 const habitCard = document.createElement("div");
 habitCard.className = "card";
 
 habitCard.innerHTML = `
-<span class="emoji">${habit.emoji}</span>
-<h3>${habit.name}</h3>
+    <span class="emoji">${habit.emoji}</span>
+    <h3>${habit.name}</h3>
 
-<button class="complete-btn">
-${isCompleted ? "Completed ✓" : "Complete"}
-</button>
+    <p class="streak-count">
+        🔥 ${streak} day${streak !== 1 ? "s" : ""} streak
+    </p>
 
-<button class="delete-btn">Delete</button>
+    <button class="complete-btn">
+        ${isCompleted ? "Completed ✓" : "Complete"}
+    </button>
+
+    <button class="delete-btn">Delete</button>
 `;
 
 habitsContainer.appendChild(habitCard);
@@ -135,18 +160,39 @@ displayHabits(habits);
 habitInput.value = "";
 showMessage("");
 }
+// WEEK 3: FILTER BUTTONS
+const filterButtons = document.querySelectorAll(".filter-btn");
 
+filterButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+
+        currentFilter = button.dataset.filter;
+
+        // Update active button styling
+        filterButtons.forEach(function(btn) {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // Display filtered habits
+        displayHabits(habits);
+    });
+});
 // Add button click
 addHabitBtn.addEventListener("click", function() {
     addHabit();
 });
-habitInput.addEventListener("keydown", function(event) {
+document.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
-    event.preventDefault();
-    addHabit();
+        event.preventDefault();
+
+        if (habitInput.value.trim() !== "") {
+            addHabit();
+            habitInput.focus();
+        }
     }
 });
-
 // Convert old saved habits to the new format
 if (!Array.isArray(habits)) {
 habits = defaultHabits;
@@ -164,8 +210,6 @@ completedDates: Array.isArray(habit.completedDates)
 : (habit.completed ? [today] : [])
 };
 });
-
-
 // WEEK 3: DATE HELPER
 function getDateString(daysAgo = 0) {
     const d = new Date();
@@ -202,6 +246,89 @@ localStorage.setItem("habits", JSON.stringify(habits));
 console.error("Error saving habits:", error);
 }
 }
+// WEEK 3: UPDATE BEST STREAK
+function updateBestStreak() {
+    const bestStreak = habits.reduce(function(best, habit) {
+        const streak = calculateStreak(habit.completedDates);
+        return Math.max(best, streak);
+    }, 0);
+
+    bestStreakElement.textContent = bestStreak + " days";
+}
+
+// WEEK 3: CALCULATE WEEKLY PROGRESS
+function getWeeklyProgress() {
+    const lastSevenDays = [];
+
+    for (let i = 6; i >= 0; i--) {
+        lastSevenDays.push(getDateString(i));
+    }
+
+    return lastSevenDays.map(function(date) {
+        const completedCount = habits.filter(function(habit) {
+            return habit.completedDates.includes(date);
+        }).length;
+
+        const percentage = habits.length === 0
+            ? 0
+            : Math.round((completedCount / habits.length) * 100);
+
+        return {
+            date: date,
+            percentage: percentage
+        };
+    });
+}
+
+// WEEK 3: UPDATE WEEKLY RATE
+function updateWeeklyRate() {
+    const weeklyProgress = getWeeklyProgress();
+
+    const totalPercentage = weeklyProgress.reduce(function(total, day) {
+        return total + day.percentage;
+    }, 0);
+
+    const weeklyRate = Math.round(totalPercentage / 7);
+
+    weeklyRateElement.textContent = weeklyRate + "%";
+}
+// WEEK 3: DISPLAY WEEKLY CHART
+function displayWeeklyChart() {
+
+    const weeklyProgress = getWeeklyProgress();
+
+    weeklyChartContainer.innerHTML = "";
+
+    weeklyProgress.forEach(function(day) {
+
+        const date = new Date(day.date + "T12:00:00");
+
+        const dayName = date.toLocaleDateString("en-US", {
+            weekday: "short"
+        });
+
+        const isToday = day.date === getDateString(0);
+
+        const dayElement = document.createElement("div");
+
+        dayElement.className = isToday
+            ? "chart-day today"
+            : "chart-day";
+
+        dayElement.innerHTML = `
+            <div class="chart-bar-wrapper">
+                <div class="chart-bar"
+                    style="height: ${day.percentage}%;">
+                </div>
+            </div>
+
+            <span>${dayName}</span>
+            <small>${day.percentage}%</small>
+        `;
+
+        weeklyChartContainer.appendChild(dayElement);
+    });
+}
 // 6. Update daily completion count
 function updateDoneCount() {
 const today = new Date().toLocaleDateString("en-CA");
@@ -211,6 +338,9 @@ return habit.completedDates.includes(today);
 }).length;
 
 doneCount.textContent = completedCount + "/" + habits.length;
+updateBestStreak();
+updateWeeklyRate();
+displayWeeklyChart();
 }
 // 8. Handle Complete and Delete buttons
 function handleHabitActions() {
