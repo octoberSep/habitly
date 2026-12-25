@@ -1,3 +1,72 @@
+
+/* =====================================
+   WEEK 4: DARK MODE
+===================================== */
+
+// Get the visitor's saved theme
+const savedTheme = localStorage.getItem("habitly-theme");
+
+// Detect the visitor's system preference
+const prefersDarkMode = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+).matches;
+
+// Choose saved theme first, otherwise system preference
+const initialTheme = savedTheme ||
+    (prefersDarkMode ? "dark" : "light");
+
+// Apply theme
+document.documentElement.setAttribute("data-theme", initialTheme);
+
+// Create the theme toggle button
+const themeToggle = document.createElement("button");
+
+themeToggle.id = "theme-toggle";
+themeToggle.className = "theme-toggle";
+themeToggle.type = "button";
+
+function updateThemeButton() {
+    const isDark = document.documentElement.getAttribute(
+        "data-theme"
+    ) === "dark";
+
+    themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    themeToggle.setAttribute("title", 
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+}
+
+// Add button to the existing header
+const header = document.querySelector("header");
+
+if (header) {
+    header.appendChild(themeToggle);
+}
+
+// Set initial button appearance
+updateThemeButton();
+
+// Toggle between light and dark themes
+themeToggle.addEventListener("click", function() {
+
+    const currentTheme = document.documentElement.getAttribute(
+        "data-theme"
+    );
+
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", newTheme);
+
+    localStorage.setItem("habitly-theme", newTheme);
+
+    updateThemeButton();
+});
 // 1. Default habits
 const defaultHabits = [
 {
@@ -92,7 +161,7 @@ const isCompleted = habit.completedDates.includes(today);
 const streak = calculateStreak(habit.completedDates);
 
 const habitCard = document.createElement("div");
-habitCard.className = "card";
+habitCard.className = "card habit-card";
 
 habitCard.innerHTML = `
     <span class="emoji">${habit.emoji}</span>
@@ -318,8 +387,8 @@ function displayWeeklyChart() {
         dayElement.innerHTML = `
             <div class="chart-bar-wrapper">
                 <div class="chart-bar"
-                    style="height: ${day.percentage}%;">
-                </div>
+    style="--bar-height: ${day.percentage}%; height: ${day.percentage}%;">
+</div>
             </div>
 
             <span>${dayName}</span>
@@ -360,18 +429,40 @@ return item.name === habitName;
 if (!habit) return;
 
 // Complete button
+
+// Complete button
 if (event.target.classList.contains("complete-btn")) {
+
 const dateIndex = habit.completedDates.indexOf(today);
 
 if (dateIndex === -1) {
-habit.completedDates.push(today);
+    habit.completedDates.push(today);
 } else {
-habit.completedDates.splice(dateIndex, 1);
+    habit.completedDates.splice(dateIndex, 1);
 }
 
 saveHabits();
 displayHabits(habits);
+
+// Streak number bump animation
+const updatedCard = Array.from(
+    habitsContainer.querySelectorAll(".card")
+).find(card =>
+    card.querySelector("h3").textContent === habit.name
+);
+
+if (updatedCard) {
+    const streakElement = updatedCard.querySelector(".streak-count");
+
+    if (streakElement) {
+        streakElement.classList.remove("bump");
+        void streakElement.offsetWidth;
+        streakElement.classList.add("bump");
+    }
 }
+
+}
+
 
 // Delete button
 if (event.target.classList.contains("delete-btn")) {
