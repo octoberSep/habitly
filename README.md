@@ -62,10 +62,10 @@ Try Habitly here:
 ## 📸 Screenshots
 
 ### Light Mode
-![Habitly Light Mode](screenshots/habitly-light.png)
+![Habitly Light Mode](screenshotshabitly-light.png)
 
 ### Dark Mode
-![Habitly Dark Mode](screenshots/habitly-dark.png)
+![Habitly Dark Mode](screenshotshabitly-dark.png)
 
 
 
